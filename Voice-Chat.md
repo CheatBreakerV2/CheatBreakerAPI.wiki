@@ -59,11 +59,10 @@ A player must be in a channel and marked as listening to receive voice data. Pla
 
 Below is an example of what is needed to create a global voice channel where anyone can talk.
 ```java
-public class CBVoicePlugin extends JavaPlugin
-{
+public class CBVoicePlugin extends JavaPlugin {
+
     @Override
-    public void onEnable()
-    {
+    public void onEnable() {
         CheatBreakerAPI.getInstance().getServerRuleHandler().setVoiceEnabled(true);
 
         final VoiceChannel publicVoiceChannel = new VoiceChannel("Public Channel");
@@ -74,12 +73,9 @@ public class CBVoicePlugin extends JavaPlugin
 
                     @EventHandler
                     public void onPlayerJoin(PlayerJoinEvent event) {
-
                         publicVoiceChannel.addPlayer(event.getPlayer());
                         CheatBreakerAPI.getInstance().getVoiceChatHandler().setActiveChannel(event.getPlayer(), publicVoiceChannel);
-
                     }
-
                 }, this
         );
     }
